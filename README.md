@@ -1,22 +1,48 @@
-No NPM, no packages, no deprecated dependencies. A simple HTML/CSS/JS Yugi-Oh! Simulator.
+# YuGi-Oh! Simulator
 
-Clone the project and run `index.html` (or you can visit our demo site below)
+A browser-based Yu-Gi-Oh! board simulator for recording, replaying and sharing combos.
+No npm, no build step, no game-rule enforcement — just HTML/CSS/JS.
 
-Vietnamese Site: https://simulator.ygovietnam.com/
+**Live demos:** [simulator.ygovietnam.com](https://simulator.ygovietnam.com/) (VN) · [simulator.metaduelist.com](https://simulator.metaduelist.com/) (US)
 
-US Site: https://simulator.metaduelist.com/
+Used as the combo viewer on [ygovietnam.com](https://ygovietnam.com/) and [metaduelist.com](https://metaduelist.com/).
 
-## Please site our repo if you are planning to use our module
-This is a open source project. Feel free to open issue/conversation with us!
+## Features
 
-We are from Vietnam ❤️!
+- Drag cards between hand, monster/spell-trap zones, field, GY, banish, deck and Extra Deck
+- Xyz overlays, phases, dice/coin, card info panel, Basic/Advanced board view
+- Every action is logged and can be replayed step by step
+- Combo graph: a visual flow chart of a recorded combo
+- Export/import the full board state as JSON
+- Themes
 
-This is a modular on https://ygovietnam.com/ & https://metaduelist.com/ to show a combo.
+## Quick start
 
-## Export Board State
+```sh
+git clone https://github.com/arthastheking113/yugioh-simulator.git
+cd yugioh-simulator
+```
 
-- `board.exportState(type = 'array' || 'json')`
+Open `index.html` in a browser. If your browser blocks local file features, serve the folder instead, e.g. `python -m http.server` and visit `http://localhost:8000`.
 
-## Import Board State
+## Embedding / API
 
-- `board.importState(object || jsonString)`
+```js
+board.exportState('json');      // or 'array'
+board.importState(objOrJson);   // restore a saved board
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the `PlayLog`, `Card`, `Collection` and `Board` classes fit together.
+
+## Contributing
+
+Issues and pull requests are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: see [SECURITY.md](SECURITY.md).
+
+If you use this module in your site, a link back to this repo is appreciated.
+
+## License
+
+Code is [MIT](LICENSE). Made with ❤️ in Vietnam.
+
+*Yu-Gi-Oh! is a trademark of Konami. This is an unofficial fan project, not affiliated with or endorsed by Konami. Card names and artwork belong to their respective owners.*
